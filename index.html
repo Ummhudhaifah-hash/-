@@ -3,502 +3,1051 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>طالب العلم</title>
+  <title>طالب العلم — منصة الدراسة القرآنية والعلمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
   <style>
-    /* ================= 1. الألوان والهوية البصرية ================= */
     :root {
-      --bg: #f7efec;
-      --surface: #fffaf8;
-      --surface-soft: #f1e3de;
-      --rose: #b9777c;
-      --rose-dark: #93565b;
-      --rose-light: #e5c3c5;
-      --ink: #2c2021;
-      --muted: #6c585a;
-      --border: #e6d3cf;
-      --glow-soft: 0 0 12px rgba(217, 155, 115, 0.45);
-      --glow-strong: 0 0 22px rgba(226, 168, 75, 0.9), 0 0 8px rgba(255, 226, 150, 0.95);
+      --primary: #b55d79;
+      --primary-dark: #8c3d57;
+      --primary-soft: rgba(181, 93, 121, 0.14);
+      --primary-border: rgba(181, 93, 121, 0.28);
+      --accent-gold: #c49a5a;
+      --bg-main: #f9eff2;
+      --bg-grad-1: #f7e6ec;
+      --bg-grad-2: #efe3ec;
+      --bg-grad-3: #f9f2ef;
+      --surface: rgba(255, 252, 253, 0.72);
+      --surface-strong: rgba(255, 253, 254, 0.9);
+      --surface-subtle: rgba(181, 93, 121, 0.06);
+      --text-main: #2e1d24;
+      --text-muted: #6e535d;
+      --border-glass: rgba(255, 255, 255, 0.65);
+      --shadow-glass: 0 10px 30px rgba(95, 42, 62, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      --success: #2c8a56;
+      --success-soft: rgba(44, 138, 86, 0.14);
+      --font-scale: 1;
+      --tajweed-naql: #7a4988;
+      --tajweed-ghunna: #2d7d62;
+      --tajweed-lam: #b86b28;
+      --tajweed-madd: #2c6b9e;
+    }
+
+    body[data-theme="lavender"] {
+      --primary: #7c5ea8;
+      --primary-dark: #583e80;
+      --primary-soft: rgba(124, 94, 168, 0.14);
+      --primary-border: rgba(124, 94, 168, 0.28);
+      --bg-main: #f3eff9;
+      --bg-grad-1: #eae3f6;
+      --bg-grad-2: #e4e8f7;
+      --bg-grad-3: #f6f3fa;
+      --text-main: #251d36;
+      --text-muted: #5c5173;
+      --shadow-glass: 0 10px 30px rgba(66, 44, 102, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    body[data-theme="terracotta"] {
+      --primary: #9e583a;
+      --primary-dark: #743b22;
+      --primary-soft: rgba(158, 88, 58, 0.14);
+      --primary-border: rgba(158, 88, 58, 0.28);
+      --bg-main: #f8f1ec;
+      --bg-grad-1: #f2e4da;
+      --bg-grad-2: #ece3d8;
+      --bg-grad-3: #faf5f0;
+      --text-main: #2e1e17;
+      --text-muted: #6c554b;
+      --shadow-glass: 0 10px 30px rgba(92, 48, 28, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    body[data-theme="teal"] {
+      --primary: #3b7c85;
+      --primary-dark: #25575e;
+      --primary-soft: rgba(59, 124, 133, 0.14);
+      --primary-border: rgba(59, 124, 133, 0.28);
+      --bg-main: #eef5f6;
+      --bg-grad-1: #dfeef0;
+      --bg-grad-2: #e3ecee;
+      --bg-grad-3: #f4f9fa;
+      --text-main: #182c2f;
+      --text-muted: #4b676b;
+      --shadow-glass: 0 10px 30px rgba(29, 74, 80, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    body.night-mode {
+      --bg-main: #171216;
+      --bg-grad-1: #21171f;
+      --bg-grad-2: #191522;
+      --bg-grad-3: #1c1619;
+      --surface: rgba(36, 27, 34, 0.76);
+      --surface-strong: rgba(44, 33, 41, 0.92);
+      --surface-subtle: rgba(255, 255, 255, 0.05);
+      --text-main: #f6ecf0;
+      --text-muted: #c2aeb6;
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --shadow-glass: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --success: #45b376;
+      --success-soft: rgba(69, 179, 118, 0.16);
+      --tajweed-naql: #d39ee3;
+      --tajweed-ghunna: #58cfa5;
+      --tajweed-lam: #eb9c54;
+      --tajweed-madd: #6eb5eb;
     }
 
     * {
       box-sizing: border-box;
-      font-family: "Tajawal", "Cairo", "Segoe UI", Tahoma, sans-serif;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--ink);
-      padding: 16px 14px 96px;
+      font-family: 'Tajawal', sans-serif;
+      font-size: calc(15px * var(--font-scale));
+      color: var(--text-main);
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 10%, var(--bg-grad-1) 0%, transparent 45%),
+        radial-gradient(circle at 88% 18%, var(--bg-grad-2) 0%, transparent 48%),
+        radial-gradient(circle at 50% 92%, var(--bg-grad-3) 0%, transparent 55%);
       min-height: 100vh;
+      padding-bottom: 92px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      line-height: 1.65;
     }
 
-    .app {
-      max-width: 820px;
-      margin: 0 auto;
-    }
-
-    .card {
+    .glass-card {
+      position: relative;
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 6px 20px rgba(147, 86, 91, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      box-shadow: var(--shadow-glass);
+      overflow: hidden;
     }
 
-    .topbar {
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+      pointer-events: none;
+    }
+
+    .glass-pill {
+      position: relative;
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      color: var(--text-main);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .glass-pill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 45%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), transparent);
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .glass-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary-border);
+    }
+
+    .glass-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
+      justify-content: space-between;
+      padding: 12px 18px;
+      background: var(--surface-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-glass);
     }
 
     .brand-title {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--rose-dark);
-      font-weight: 800;
-    }
-
-    .pill {
-      background: var(--surface-soft);
-      color: var(--rose-dark);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn {
-      background: var(--rose);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      transition: 0.2s ease;
-    }
-
-    .btn:hover {
-      background: var(--rose-dark);
-    }
-
-    .btn-soft {
-      background: var(--surface-soft);
-      color: var(--ink);
-      border: 1px solid var(--border);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      font-size: 0.95rem;
-      margin-bottom: 10px;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* ================= 2. شجرة 114 مشكاة ================= */
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 12px 0 16px;
-      text-align: center;
-    }
-
-    .stat-box {
-      background: var(--surface-soft);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 6px;
-    }
-
-    .stat-num {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--rose-dark);
-    }
-
-    .tree-frame {
-      position: relative;
-      background: linear-gradient(180deg, #fdf7f5 0%, #f6e7e3 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 18px 12px;
-    }
-
-    .tree-trunk-line {
-      border-top: 3px solid var(--rose-light);
-      margin-bottom: 14px;
-      text-align: center;
-    }
-
-    .tree-trunk-label {
-      display: inline-block;
-      transform: translateY(-13px);
-      background: var(--rose);
-      color: #fff;
-      padding: 3px 14px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .mishkat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 10px;
-    }
-
-    .mishkat-node {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 6px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.25s ease;
-      user-select: none;
-    }
-
-    .lamp {
-      width: 26px;
-      height: 26px;
-      margin: 0 auto 6px;
-      border-radius: 50%;
-      background: #e9dedc;
-      border: 2px solid #cbb9b6;
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      transition: 0.25s ease;
-    }
-
-    .surah-name {
-      font-weight: 700;
-      font-size: 0.86rem;
-      line-height: 1.3;
-      display: block;
-    }
-
-    .surah-status {
-      font-size: 0.72rem;
-      color: var(--muted);
-      margin-top: 3px;
-      display: block;
-      min-height: 16px;
-    }
-
-    /* حالة 1: تحتاج مراجعة */
-    .mishkat-node.review {
-      background: #fff9f2;
-      border-color: #e4b68c;
-    }
-    .mishkat-node.review .lamp {
-      background: #f5be82;
-      border-color: #d48c46;
-      box-shadow: var(--glow-soft);
-    }
-    .mishkat-node.review .surah-status {
-      color: #9b5b16;
-      font-weight: 700;
-    }
-
-    /* حالة 2: تم الحفظ */
-    .mishkat-node.memorized {
-      background: #fffdf4;
-      border-color: #dfb04a;
-    }
-    .mishkat-node.memorized .lamp {
-      background: #ffd35a;
-      border-color: #c99218;
-      box-shadow: var(--glow-strong);
-    }
-    .mishkat-node.memorized .surah-status {
-      color: #8b6200;
-      font-weight: 800;
-    }
-
-    /* ================= 3. المسابقة والأقسام ================= */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
     }
 
-    .choice-card {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      text-align: right;
-      cursor: pointer;
-      color: var(--ink);
+    body.night-mode .brand-title {
+      color: var(--text-main);
     }
 
-    .choice-card.active, .choice-card:hover {
-      border-color: var(--rose);
-      background: var(--surface-soft);
-    }
-
-    .opt-btn {
-      width: 100%;
-      text-align: right;
-      background: #fff;
-      border: 1.5px solid var(--border);
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
       border-radius: 12px;
-      padding: 11px 14px;
-      margin-bottom: 8px;
-      font-size: 0.94rem;
-      cursor: pointer;
-      color: var(--ink);
+      display: grid;
+      place-items: center;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      color: var(--primary);
     }
 
-    .opt-btn.correct {
-      background: #e9f6ee;
-      border-color: #267a4b;
-      color: #1b5e38;
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+    }
+
+    .kunash-btn {
+      padding: 0 13px;
+      height: 38px;
+      border-radius: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       font-weight: 700;
+      font-size: 0.88rem;
     }
 
-    .opt-btn.wrong {
-      background: #fdecee;
-      border-color: #b93848;
-      color: #8f2230;
-      font-weight: 700;
+    /* Main Container */
+    .app-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 18px 16px 28px;
     }
 
-    .explain-box {
-      background: var(--surface-soft);
-      border-right: 4px solid var(--rose);
-      border-radius: 12px;
-      padding: 12px;
+    .section-view {
+      display: none;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .section-view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header {
+      margin-bottom: 16px;
+    }
+
+    .page-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    body.night-mode .page-title {
+      color: var(--text-main);
+    }
+
+    .page-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .card-pad {
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .card-heading {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    body.night-mode .card-heading {
+      color: var(--text-main);
+    }
+
+    /* Dates & Prayer Times */
+    .welcome-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .dates-box {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .prayer-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin-top: 8px;
+    }
+
+    @media (min-width: 560px) {
+      .prayer-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .prayer-slot {
+      background: var(--surface-subtle);
+      border: 1px solid var(--primary-border);
+      border-radius: 15px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .prayer-name {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .prayer-time {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    body.night-mode .prayer-time {
+      color: var(--text-main);
+    }
+
+    .last-third-banner {
       margin-top: 10px;
-      line-height: 1.65;
+      padding: 10px 14px;
+      border-radius: 15px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
       font-size: 0.9rem;
     }
 
-    .note-item {
-      background: #fff;
-      border: 1px solid var(--border);
+    /* Tabs & Pills */
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
       border-radius: 14px;
-      padding: 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 13px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      border: 1px solid var(--primary-border);
+      border-radius: 13px;
+      padding: 8px 14px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      border-radius: 999px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--primary-border);
+      overflow: hidden;
+      margin: 8px 0;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent-gold));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Hifz Tree */
+    .surah-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+      gap: 9px;
       margin-top: 10px;
     }
 
-    /* ================= 4. الشريط السفلي المتساوي ================= */
+    .surah-chip {
+      padding: 10px;
+      border-radius: 15px;
+      border: 1px solid var(--primary-border);
+      background: var(--surface-subtle);
+      cursor: pointer;
+      text-align: right;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .surah-chip:hover {
+      transform: translateY(-1px);
+    }
+
+    .surah-chip.status-learning {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+    }
+
+    .surah-chip.status-memorized {
+      background: var(--success-soft);
+      border-color: var(--success);
+    }
+
+    .surah-num {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .surah-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .surah-state-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Review 10 Squares */
+    .ten-boxes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 9px;
+      margin: 14px 0;
+    }
+
+    @media (min-width: 520px) {
+      .ten-boxes {
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    .rep-box {
+      height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid var(--primary-border);
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .rep-box.done {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(44, 138, 86, 0.25);
+    }
+
+    .completion-banner {
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      color: var(--text-main);
+      margin: 12px 0;
+    }
+
+    /* Mushaf Warsh */
+    .tajweed-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 15px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--primary-border);
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .mushaf-text {
+      font-family: 'Amiri', serif;
+      font-size: calc(1.55rem * var(--font-scale));
+      line-height: 2.35;
+      text-align: justify;
+      padding: 12px 6px;
+    }
+
+    .ayah-span {
+      cursor: pointer;
+      padding: 2px 3px;
+      border-radius: 8px;
+      transition: background 0.18s ease;
+    }
+
+    .ayah-span:hover {
+      background: var(--primary-soft);
+    }
+
+    .ayah-span.playing {
+      background: var(--primary-soft);
+      outline: 1.5px solid var(--primary);
+    }
+
+    .ayah-badge {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 24px;
+      padding: 0 5px;
+      margin: 0 4px;
+      border-radius: 50%;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      border: 1px solid var(--primary-border);
+    }
+
+    body.night-mode .ayah-badge {
+      color: var(--text-main);
+    }
+
+    .tj-naql { color: var(--tajweed-naql); font-weight: 700; }
+    .tj-ghunna { color: var(--tajweed-ghunna); font-weight: 700; }
+    .tj-lam { color: var(--tajweed-lam); font-weight: 700; }
+    .tj-madd { color: var(--tajweed-madd); font-weight: 700; }
+
+    /* Form Controls */
+    .input-field, .select-field, .textarea-field {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--primary-border);
+      background: var(--surface-strong);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .textarea-field {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    /* Certificate Card */
+    .certificate-box {
+      border: 2px solid var(--accent-gold);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      background: linear-gradient(145deg, var(--surface-strong), var(--primary-soft));
+      margin-top: 12px;
+    }
+
+    .cert-title {
+      font-family: 'Amiri', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    body.night-mode .cert-title {
+      color: var(--text-main);
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(20, 12, 17, 0.45);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 540px;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 20px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    /* Bottom Navigation (5 items, No Emojis) */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: #fffaf8;
-      border-top: 1px solid var(--border);
+      z-index: 45;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      align-items: center;
-      padding: 6px 6px 10px;
-      z-index: 50;
-      box-shadow: 0 -6px 20px rgba(147, 86, 91, 0.08);
+      padding: 8px 6px 10px;
+      background: var(--surface-strong);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border-glass);
     }
 
-    .nav-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
+    .nav-item {
+      position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 6px 2px;
-      font-size: 0.72rem;
+      gap: 4px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
       font-weight: 700;
       cursor: pointer;
-      border-radius: 12px;
+      padding: 4px 2px;
+      border-radius: 14px;
+      transition: color 0.2s ease, transform 0.2s ease;
     }
 
-    .nav-btn span.icon {
-      font-size: 1.15rem;
-      line-height: 1;
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.85;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
 
-    .nav-btn.active {
-      color: var(--rose-dark);
+    .nav-item.center-home svg {
+      width: 24px;
+      height: 24px;
     }
 
-    .nav-btn.home-center {
-      transform: translateY(-10px);
-      background: var(--rose);
-      color: #fff;
-      border-radius: 18px;
-      padding: 9px 4px;
-      box-shadow: 0 6px 16px rgba(147, 86, 91, 0.28);
+    .nav-item.active {
+      color: var(--primary);
+      background: var(--primary-soft);
     }
 
-    .nav-btn.home-center.active {
-      background: var(--rose-dark);
-      color: #fff;
+    .quiz-option {
+      width: 100%;
+      text-align: right;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--primary-border);
+      background: var(--surface-subtle);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 8px;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-option:hover {
+      background: var(--primary-soft);
+    }
+
+    .quiz-option.correct {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      font-weight: 800;
+    }
+
+    .quiz-option.wrong {
+      background: rgba(186, 54, 72, 0.14);
+      border-color: #ba3648;
+      color: #ba3648;
+    }
+
+    .note-item {
+      padding: 11px 13px;
+      border-radius: 14px;
+      background: var(--surface-subtle);
+      border: 1px solid var(--primary-border);
+      margin-bottom: 8px;
+    }
+
+    .row-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .muted-small {
+      font-size: 0.84rem;
+      color: var(--text-muted);
     }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="topbar">
-      <h1 class="brand-title">طالب العلم</h1>
-      <div style="display:flex; gap:8px; align-items:center;">
-        <span id="student-badge" class="pill">زائرة</span>
-        <button id="auth-toggle-btn" class="pill" type="button">التسجيل / الحساب</button>
-        <button id="secret-admin-btn" class="pill" type="button" title="إدارة">•••</button>
-      </div>
+  <!-- Top Bar -->
+  <header class="top-bar">
+    <div class="brand-title">
+      <span class="brand-emblem">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5z" />
+        </svg>
+      </span>
+      <span>طالب العلم</span>
     </div>
 
-    <!-- بطاقة التسجيل (الاسم + البريد الإلكتروني) -->
-    <div id="auth-card" class="card hidden">
-      <h2 style="margin-top:0; color:var(--rose-dark); font-size:1.1rem;">تسجيل طالبة العلم</h2>
-      <label>الاسم</label>
-      <input id="inp-name" type="text" placeholder="اكتبي اسمكِ" />
-      <label>البريد الإلكتروني</label>
-      <input id="inp-email" type="email" placeholder="example@email.com" />
-      <button id="save-student-btn" class="btn" type="button">حفظ البيانات</button>
+    <div class="top-actions">
+      <button type="button" class="glass-pill kunash-btn" onclick="openModal('kunashModal')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 20h9" />
+          <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z" />
+        </svg>
+        <span>الكناشة</span>
+      </button>
+
+      <button type="button" class="glass-pill icon-btn" title="القراءة الليلية" aria-label="القراءة الليلية" onclick="toggleNightMode()">
+        <svg id="nightIconSvg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+
+      <button type="button" class="glass-pill icon-btn" title="الإعدادات" aria-label="الإعدادات" onclick="openModal('settingsModal')">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+      </button>
     </div>
+  </header>
 
-    <!-- لوحة المتابعة السرية (برمز المرور 1447) -->
-    <div id="admin-card" class="card hidden">
-      <h2 style="margin-top:0; color:var(--rose-dark); font-size:1.1rem;">سجل المتابعة</h2>
-      <div id="admin-gate">
-        <input id="admin-pass-input" type="password" placeholder="أدخلي رمز الدخول" />
-        <button id="admin-unlock-btn" class="btn" type="button">دخول</button>
-      </div>
-      <div id="admin-content" class="hidden"></div>
-    </div>
+  <!-- Main Content -->
+  <main class="app-container">
 
-    <!-- 1. الشاشة الرئيسية: شجرة 114 مشكاة -->
-    <section id="view-home" class="card">
-      <h2 style="margin:0 0 4px; color:var(--rose-dark); font-size:1.15rem;">شجرة حفظ السور (114 مشكاة)</h2>
-      <p style="margin:0; color:var(--muted); font-size:0.88rem;">
-        الضغط الأولى على السورة: إضاءة خفيفة و«تحتاج مراجعة» • الضغط الثانية: إضاءة قوية و«تم الحفظ».
-      </p>
+    <!-- 1. الرئيسية -->
+    <section id="view-home" class="section-view active">
+      <div class="glass-card card-pad">
+        <div class="welcome-row">
+          <div>
+            <div class="page-title">مرحبًا بكِ يا طالبة العلم</div>
+            <div class="dates-box" id="dateDisplayText"></div>
+          </div>
+          <button type="button" class="btn-secondary" onclick="adjustHijriOffset(1)">+١ يوم هجري</button>
+        </div>
 
-      <div class="stats-row">
-        <div class="stat-box">
-          <div class="stat-num" id="count-memorized">0</div>
-          <div style="font-size:0.78rem; color:var(--muted);">تم الحفظ</div>
+        <div class="row-flex" style="margin-top:6px;">
+          <span class="muted-small" id="cityLabelText">المدينة: مكة المكرمة</span>
+          <span class="muted-small" id="reviewModeBadge"></span>
         </div>
-        <div class="stat-box">
-          <div class="stat-num" id="count-review">0</div>
-          <div style="font-size:0.78rem; color:var(--muted);">تحتاج مراجعة</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-num" id="count-total">114</div>
-          <div style="font-size:0.78rem; color:var(--muted);">إجمالي السور</div>
-        </div>
+
+        <div class="prayer-grid" id="prayerTimesGrid"></div>
+
+        <div class="last-third-banner" id="lastThirdBox"></div>
       </div>
 
-      <div class="tree-frame">
-        <div class="tree-trunk-line">
-          <span class="tree-trunk-label">مشكاوات القرآن الكريم (114 سورة)</span>
+      <!-- أذكار الصباح والمساء -->
+      <div class="glass-card card-pad">
+        <div class="card-heading">
+          <span>أذكار الصباح والمساء</span>
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="glass-pill tab-btn active" id="btnMorningDhikr" onclick="switchDhikrPeriod('morning')">الصباح</button>
+            <button type="button" class="glass-pill tab-btn" id="btnEveningDhikr" onclick="switchDhikrPeriod('evening')">المساء</button>
+          </div>
         </div>
-        <div id="mishkat-tree" class="mishkat-grid"></div>
-      </div>
-    </section>
-
-    <!-- 2. الأسئلة الدينية -->
-    <section id="view-quiz" class="card hidden">
-      <div id="quiz-setup">
-        <h2 style="margin-top:0; color:var(--rose-dark); font-size:1.15rem;">الأسئلة الدينية</h2>
-        <p style="color:var(--muted); font-size:0.88rem;">20 سؤالًا • 4 اختيارات • 60 ثانية لكل سؤال • نقطة لكل إجابة صحيحة.</p>
-        <div id="tracks-list" class="grid-2" style="margin-bottom:14px;"></div>
-        <button id="start-quiz-btn" class="btn" type="button">بدء المسابقة (20 سؤالًا)</button>
+        <div id="dhikrListContainer"></div>
       </div>
 
-      <div id="quiz-play" class="hidden">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; font-weight:700;">
-          <span id="q-progress">السؤال 1 / 20</span>
-          <span id="q-score">النقاط: 0</span>
-          <span id="q-timer" class="pill">60 ث</span>
+      <!-- فائدة متجددة -->
+      <div class="glass-card card-pad">
+        <div class="card-heading">
+          <span>فائدة اليوم</span>
+          <button type="button" class="btn-secondary" onclick="cycleBenefit()">فائدة أخرى</button>
         </div>
-        <p id="q-text" style="font-weight:700; font-size:1.05rem; line-height:1.6;"></p>
-        <div id="q-options"></div>
-        <div id="q-explain" class="explain-box hidden"></div>
-        <div style="margin-top:12px; display:flex; justify-content:space-between;">
-          <button id="q-exit-btn" class="btn btn-soft" type="button">إنهاء</button>
-          <button id="q-next-btn" class="btn hidden" type="button">التالي</button>
-        </div>
-      </div>
-
-      <div id="quiz-end" class="hidden" style="text-align:center;">
-        <h3 style="color:var(--rose-dark);">النتيجة النهائية</h3>
-        <div id="q-final-score" style="font-size:1.8rem; font-weight:800; color:var(--rose-dark); margin:8px 0;"></div>
-        <p id="q-final-note" style="color:var(--muted);"></p>
-        <button id="q-again-btn" class="btn" type="button">جولة جديدة</button>
+        <p id="dailyBenefitText" style="font-weight:700; font-size:1rem; margin-bottom:6px;"></p>
+        <div class="muted-small" id="dailyBenefitSource"></div>
       </div>
     </section>
 
-    <!-- 3. دروس أحكام التجويد المختصرة -->
-    <section id="view-tajweed" class="card hidden">
-      <h2 style="margin-top:0; color:var(--rose-dark); font-size:1.15rem;">دروس أحكام التجويد المختصرة</h2>
-      <div id="tajweed-list"></div>
+    <!-- 2. العقيدة -->
+    <section id="view-aqeedah" class="section-view">
+      <div class="page-header">
+        <div class="page-title">العقيدة الصحيحة</div>
+        <div class="page-subtitle">اختاري بين العلماء وكتب العقيدة المعتمدة للتأمل والتدوين في الكناشة</div>
+      </div>
+
+      <div class="tabs-bar">
+        <button type="button" class="glass-pill tab-btn active" id="aqTabScholars" onclick="switchAqeedahTab('scholars')">العلماء</button>
+        <button type="button" class="glass-pill tab-btn" id="aqTabBooks" onclick="switchAqeedahTab('books')">كتب العقيدة</button>
+      </div>
+
+      <div id="aqeedahContentContainer"></div>
     </section>
 
-    <!-- 4. العلماء والمشايخ الثقاة -->
-    <section id="view-scholars" class="card hidden">
-      <h2 style="margin-top:0; color:var(--rose-dark); font-size:1.15rem;">علماء ومشايخ أهل السنة</h2>
-      <div id="scholars-list"></div>
+    <!-- 3. الحفظ -->
+    <section id="view-hifz" class="section-view">
+      <div class="page-header">
+        <div class="page-title">الحفظ والمراجعة ومصحف ورش</div>
+        <div class="page-subtitle">متابعة الحفظ، المراجعة المرقّمة بالسور والأثمان والأرباع، وتلاوة ورش بالحصري</div>
+      </div>
+
+      <!-- لوحة الإحصاء والشهادات -->
+      <div class="glass-card card-pad">
+        <div class="row-flex">
+          <div>
+            <div class="card-heading" style="margin-bottom:2px;">لوحة الإحصاء والتقدم</div>
+            <div class="muted-small" id="hifzStatsSummary"></div>
+          </div>
+          <span class="muted-small" id="hifzPercentText" style="font-weight:800; color:var(--primary);"></span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hifzProgressBar" style="width:0%;"></div>
+        </div>
+
+        <div id="ammaCertificateContainer"></div>
+      </div>
+
+      <!-- تبويبات الحفظ الداخلية -->
+      <div class="tabs-bar">
+        <button type="button" class="glass-pill tab-btn active" id="hifzTabReview" onclick="switchHifzTab('review')">المراجعة</button>
+        <button type="button" class="glass-pill tab-btn" id="hifzTabTree" onclick="switchHifzTab('tree')">شجرة الحفظ</button>
+        <button type="button" class="glass-pill tab-btn" id="hifzTabMushaf" onclick="switchHifzTab('mushaf')">مصحف ورش</button>
+      </div>
+
+      <div id="hifzDynamicContainer"></div>
     </section>
 
-    <!-- 5. كناشة طالبة العلم -->
-    <section id="view-kunnash" class="card hidden">
-      <h2 style="margin-top:0; color:var(--rose-dark); font-size:1.15rem;">كناشة طالبة العلم</h2>
-      <input id="note-title" type="text" placeholder="عنوان الدرس أو الفائدة" />
-      <textarea id="note-body" rows="3" placeholder="دوّني فوائدكِ ودروسكِ هنا..."></textarea>
-      <button id="add-note-btn" class="btn" type="button">حفظ في الكناشة</button>
-      <div id="notes-list"></div>
+    <!-- 4. أحكام التجويد -->
+    <section id="view-tajweed" class="section-view">
+      <div class="page-header">
+        <div class="page-title">أحكام التجويد</div>
+        <div class="page-subtitle">اختاري الدرس لعرض الدرس المكتوب، والدرس المرئي، والامتحان</div>
+      </div>
+      <div id="tajweedContainer"></div>
     </section>
-  </div>
 
-  <!-- الشريط السفلي (5 أيقونات متساوية والرئيسية في المنتصف) -->
-  <nav class="bottom-nav">
-    <button class="nav-btn" data-tab="quiz" type="button">
-      <span class="icon">❓</span>
-      <span>الأسئلة</span>
+    <!-- 5. الأسئلة -->
+    <section id="view-quiz" class="section-view">
+      <div class="page-header">
+        <div class="page-title">مسارات الأسئلة والاختبارات</div>
+        <div class="page-subtitle">كل جولة تضم ١٠ أسئلة ومؤقتًا لمدة ٦٠ ثانية</div>
+      </div>
+      <div id="quizContainer"></div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation (5 Items, No Emojis) -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button type="button" class="nav-item" data-view="aqeedah" onclick="navigateTo('aqeedah')">
+      <svg viewBox="0 0 24 24">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span>العقيدة</span>
     </button>
-    <button class="nav-btn" data-tab="tajweed" type="button">
-      <span class="icon">📖</span>
-      <span>التجويد</span>
+
+    <button type="button" class="nav-item" data-view="hifz" onclick="navigateTo('hifz')">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 21V9" />
+        <path d="M12 13c-3.5 0-6-2.2-6-5.5 3.5 0 6 2.2 6 5.5z" />
+        <path d="M12 11c3.5 0 6-2.2 6-5.5-3.5 0-6 2.2-6 5.5z" />
+      </svg>
+      <span>الحفظ</span>
     </button>
-    <button class="nav-btn home-center active" data-tab="home" type="button">
-      <span class="icon">🌿</span>
+
+    <button type="button" class="nav-item center-home active" data-view="home" onclick="navigateTo('home')">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z" />
+      </svg>
       <span>الرئيسية</span>
     </button>
-    <button class="nav-btn" data-tab="scholars" type="button">
-      <span class="icon">🕌</span>
-      <span>المشايخ</span>
+
+    <button type="button" class="nav-item" data-view="tajweed" onclick="navigateTo('tajweed')">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 3c-2.8 4.2-6 7.8-6 11.5a6 6 0 0 0 12 0C18 10.8 14.8 7.2 12 3z" />
+      </svg>
+      <span>أحكام التجويد</span>
     </button>
-    <button class="nav-btn" data-tab="kunnash" type="button">
-      <span class="icon">✍️</span>
-      <span>الكناشة</span>
+
+    <button type="button" class="nav-item" data-view="quiz" onclick="navigateTo('quiz')">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M9.8 9a2.5 2.5 0 0 1 4.6 1.4c0 1.8-2.4 2.2-2.4 4.1" />
+        <circle cx="12" cy="17.2" r="0.8" fill="currentColor" stroke="none" />
+      </svg>
+      <span>الأسئلة</span>
     </button>
   </nav>
 
+  <!-- Kunash Modal -->
+  <div id="kunashModal" class="modal-backdrop" onclick="backdropClose(event, 'kunashModal')">
+    <div class="glass-card modal-sheet">
+      <div class="modal-top">
+        <div class="card-heading" style="margin:0;">الكناشة — تدوين الفوائد</div>
+        <button type="button" class="btn-secondary" onclick="closeModal('kunashModal')">إغلاق</button>
+      </div>
+      <input type="text" id="kunashTitleInput" class="input-field" placeholder="عنوان الفائدة أو السورة..." style="margin-bottom:8px;" />
+      <textarea id="kunashBodyInput" class="textarea-field" placeholder="اكتبي فائدتك أو متشابهات الآيات هنا..."></textarea>
+      <div class="row-flex" style="margin-top:10px;">
+        <button type="button" class="btn-primary" onclick="saveKunashNote()">حفظ في الكناشة</button>
+        <button type="button" class="btn-secondary" onclick="exportKunashNotes()">تصدير نص الفوائد</button>
+      </div>
+      <div id="kunashNotesList" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="settingsModal" class="modal-backdrop" onclick="backdropClose(event, 'settingsModal')">
+    <div class="glass-card modal-sheet">
+      <div class="modal-top">
+        <div class="card-heading" style="margin:0;">إعدادات التطبيق</div>
+        <button type="button" class="btn-secondary" onclick="closeModal('settingsModal')">إغلاق</button>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="muted-small" style="font-weight:700; margin-bottom:6px;">لون واجهة التطبيق</div>
+        <div class="tabs-bar" style="margin:0;">
+          <button type="button" class="glass-pill tab-btn" data-theme-btn="rose" onclick="setThemeColor('rose')">الوردي</button>
+          <button type="button" class="glass-pill tab-btn" data-theme-btn="lavender" onclick="setThemeColor('lavender')">البنفسجي</button>
+          <button type="button" class="glass-pill tab-btn" data-theme-btn="terracotta" onclick="setThemeColor('terracotta')">البني</button>
+          <button type="button" class="glass-pill tab-btn" data-theme-btn="teal" onclick="setThemeColor('teal')">الأزرق</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label class="muted-small" style="display:block; font-weight:700; margin-bottom:6px;">المدينة وأوقات الصلاة</label>
+        <select id="citySelect" class="select-field" onchange="updateCitySetting(this.value)">
+          <option value="makkah">مكة المكرمة</option>
+          <option value="madinah">المدينة المنورة</option>
+          <option value="riyadh">الرياض</option>
+          <option value="cairo">القاهرة</option>
+          <option value="algiers">الجزائر</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <label class="muted-small" style="display:block; font-weight:700; margin-bottom:6px;">نظام المراجعة اليومي</label>
+        <select id="reviewPlanSelect" class="select-field" onchange="updateReviewPlan(this.value)">
+          <option value="light">مراجعة مخففة (ثُمن حزب يوميًا)</option>
+          <option value="intensive">مراجعة مكثفة (ربع حزب يوميًا)</option>
+          <option value="increased">زيادة المقدار (نصف حزب فأكثر)</option>
+        </select>
+      </div>
+
+      <div style="margin-bottom:14px;">
+        <div class="muted-small" style="font-weight:700; margin-bottom:6px;">حجم الخط وسرعة التلاوة</div>
+        <div class="row-flex">
+          <div style="display:flex; gap:6px;">
+            <button type="button" class="btn-secondary" onclick="changeFontScale(-0.08)">تصغير الخط</button>
+            <button type="button" class="btn-secondary" onclick="changeFontScale(0.08)">تكبير الخط</button>
+          </div>
+          <select id="audioSpeedSelect" class="select-field" style="width:auto;" onchange="updateAudioSpeed(this.value)">
+            <option value="0.85">سرعة تلاوة: 0.85x</option>
+            <option value="1" selected>سرعة تلاوة: 1.0x</option>
+            <option value="1.15">سرعة تلاوة: 1.15x</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row-flex" style="padding-top:10px; border-top:1px solid var(--primary-border);">
+        <span class="muted-small">بدء دورة حفظ ومراجعة جديدة</span>
+        <button type="button" class="btn-secondary" onclick="resetProgressData()">إعادة ضبط التقدم</button>
+      </div>
+    </div>
+  </div>
+
   <script>
-    /* ================= بيانات السور الـ 114 ================= */
-    const SURAHS_114 = [
+    const SURAHS = [
       "الفاتحة","البقرة","آل عمران","النساء","المائدة","الأنعام","الأعراف","الأنفال","التوبة","يونس",
       "هود","يوسف","الرعد","إبراهيم","الحجر","النحل","الإسراء","الكهف","مريم","طه",
       "الأنبياء","الحج","المؤمنون","النور","الفرقان","الشعراء","النمل","القصص","العنكبوت","الروم",
@@ -507,381 +1056,1004 @@
       "الذاريات","الطور","النجم","القمر","الرحمن","الواقعة","الحديد","المجادلة","الحشر","الممتحنة",
       "الصف","الجمعة","المنافقون","التغابن","الطلاق","التحريم","الملك","القلم","الحاقة","المعارج",
       "نوح","الجن","المزمل","المدثر","القيامة","الإنسان","المرسلات","النبأ","النازعات","عبس",
-      "التكوير","الإنفطار","المطففين","الإنشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
+      "التكوير","الانفطار","المطففين","الانشقاق","البروج","الطارق","الأعلى","الغاشية","الفجر","البلد",
       "الشمس","الليل","الضحى","الشرح","التين","العلق","القدر","البينة","الزلزلة","العاديات",
       "القارعة","التكاثر","العصر","الهمزة","الفيل","قريش","الماعون","الكوثر","الكافرون","النصر",
       "المسد","الإخلاص","الفلق","الناس"
     ];
 
-    /* ================= بيانات المسابقة ================= */
-    const TRACKS = [
-      { id: "all", name: "جميع المسارات عشوائيًا" },
-      { id: "aqeedah", name: "عقيدة وتوحيد" },
-      { id: "prophets", name: "قصص الأنبياء" },
-      { id: "seerah", name: "السيرة النبوية" },
-      { id: "tajweed", name: "أحكام التجويد" },
-      { id: "quran", name: "آيات قرآنية" }
-    ];
+    const CITY_PRAYERS = {
+      makkah: { name: "مكة المكرمة", fajr: "05:18", sunrise: "06:40", dhuhr: "12:24", asr: "15:38", maghrib: "17:58", isha: "19:28", lastThird: "02:34" },
+      madinah: { name: "المدينة المنورة", fajr: "05:24", sunrise: "06:49", dhuhr: "12:26", asr: "15:35", maghrib: "17:52", isha: "19:22", lastThird: "02:32" },
+      riyadh: { name: "الرياض", fajr: "05:02", sunrise: "06:26", dhuhr: "11:55", asr: "14:58", maghrib: "17:12", isha: "18:42", lastThird: "02:06" },
+      cairo: { name: "القاهرة", fajr: "05:09", sunrise: "06:38", dhuhr: "11:51", asr: "14:43", maghrib: "16:56", isha: "18:17", lastThird: "02:02" },
+      algiers: { name: "الجزائر", fajr: "06:18", sunrise: "07:52", dhuhr: "12:50", asr: "15:30", maghrib: "17:42", isha: "19:08", lastThird: "03:02" }
+    };
 
-    const QUESTIONS = {
-      aqeedah: [
-        { q: "توحيد الألوهية هو إفراد الله بـ:", opts: ["الخلق والرزق", "جميع أنواع العبادة", "المشيئة الكونية", "الأسماء فقط"], ans: 1, exp: "توحيد الألوهية هو إفراد الله بالعبادة كالدعاء والخشوع والذبح." },
-        { q: "توحيد الربوبية يتعلق بـ:", opts: ["أفعال الله كالخلق والتدبير", "الدعاء فقط", "قراءة القرآن", "السنن"], ans: 0, exp: "توحيد الربوبية الإقرار بأن الله وحده الخالق الرازق المدبر." },
-        { q: "أركان الإيمان عددها:", opts: ["أربعة", "خمسة", "ستة", "سبعة"], ans: 2, exp: "الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر." }
+    const DHIKR_DATA = {
+      morning: [
+        { text: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ.", note: "من أذكار الصباح الجامعة للثناء والتوحيد." },
+        { text: "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ.", note: "تجدد التوكل والافتقار إلى الله في مطلع اليوم." },
+        { text: "سَيِّدُ الِاسْتِغْفَارِ: اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ...", note: "يُقال موقنًا به حين يصبح وحين يمسي." }
       ],
-      prophets: [
-        { q: "النبي الملقب بكليم الله هو:", opts: ["إبراهيم عليه السلام", "موسى عليه السلام", "عيسى عليه السلام", "يوسف عليه السلام"], ans: 1, exp: "كلّم الله موسى عليه السلام تكليمًا مباشرًا." },
-        { q: "النبي الذي ناداه الله في الظلمات ونجّاه من بطن الحوت:", opts: ["يونس عليه السلام", "نوح عليه السلام", "هود عليه السلام", "صالح عليه السلام"], ans: 0, exp: "«لا إله إلا أنت سبحانك إني كنت من الظالمين»." },
-        { q: "بنى السفينة بأمر الله قبل الطوفان:", opts: ["آدم عليه السلام", "نوح عليه السلام", "لوط عليه السلام", "إدريس عليه السلام"], ans: 1, exp: "صنع نوح عليه السلام الفلك بأعين الله ووحيه." }
-      ],
-      seerah: [
-        { q: "أول مسجد بُني في الإسلام:", opts: ["المسجد النبوي", "مسجد قباء", "مسجد القبلتين", "المسجد الأقصى"], ans: 1, exp: "أسّس النبي ﷺ مسجد قباء عند قدومه إلى المدينة." },
-        { q: "الغار الذي اختبأ فيه النبي ﷺ وأبو بكر أثناء الهجرة:", opts: ["غار حراء", "غار ثور", "غار أحد", "غار بدر"], ans: 1, exp: "مكثا في غار ثور ثلاث ليالٍ." },
-        { q: "الصحابي الذي أشار بحفر الخندق:", opts: ["سلمان الفارسي رضي الله عنه", "بلال رضي الله عنه", "خالد رضي الله عنه", "علي رضي الله عنه"], ans: 0, exp: "أشار سلمان الفارسي رضي الله عنه بحفر الخندق." }
-      ],
-      tajweed: [
-        { q: "حروف القلقلة مجموعة في:", opts: ["يرملون", "قطب جد", "ينمو", "صف ذا ثنا"], ans: 1, exp: "حروف القلقلة خمسة: ق، ط، ب، ج، د." },
-        { q: "عدد حروف الإظهار الحلقي:", opts: ["أربعة", "ستة", "ثمانية", "عشرة"], ans: 1, exp: "ستة أحرف: ء، هـ، ع، ح، غ، خ." },
-        { q: "المد الطبيعي مقداره:", opts: ["حركتان", "أربع حركات", "ست حركات", "حركة واحدة"], ans: 0, exp: "المد الطبيعي يُمد بمقدار حركتين." }
-      ],
-      quran: [
-        { q: "أطول سورة في القرآن الكريم:", opts: ["آل عمران", "البقرة", "النساء", "المائدة"], ans: 1, exp: "سورة البقرة هي أطول سور القرآن." },
-        { q: "تُسمى سورة الإخلاص بهذا الاسم لأنها:", opts: ["تقرر وحدانية الله", "أقصر سورة", "مكّية فقط", "تتحدث عن الصلاة"], ans: 0, exp: "لإخلاصها في وصف الله وتوحيده." },
-        { q: "السورة التي تقرأ في كل ركعة من الصلاة:", opts: ["الفاتحة", "الضحى", "العصر", "الملك"], ans: 0, exp: "قراءة الفاتحة ركن في كل ركعة." }
+      evening: [
+        { text: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ.", note: "من أذكار المساء المأثورة." },
+        { text: "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ.", note: "استحضار الرجوع إلى الله عند إقبال الليل." },
+        { text: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ.", note: "حرز عظيم عند المساء وعند نزول أي منزل." }
       ]
     };
 
-    /* ================= دروس التجويد والمشايخ ================= */
+    const BENEFITS_DATA = [
+      { text: "العلم النافع يورث الخشية والعمل، ويجمع بين صفاء القلب وحسن الاتباع.", source: "فائدة لطالبة العلم" },
+      { text: "تعاهد القرآن بالورد اليومي والتكرار المتقن يرسّخ الحفظ ويجعل التلاوة مأنوسة.", source: "من آداب أهل القرآن" },
+      { text: "الإخلاص لله في طلب العلم يبارك في الوقت والفهم ولو قلّت الساعات.", source: "من وصايا السلف" }
+    ];
+
+    const SCHOLARS_DATA = [
+      { name: "شيخ الإسلام ابن تيمية", bio: "أحمد بن عبد الحليم الحراني الدمشقي، إمام مجتهد ومجدد في العقيدة والفقه والحديث، عُرف بسعة اطلاعه وقوة حجته في تقرير عقيدة السلف والرد على المخالفين بالأدلة الشرعية المحكمة." },
+      { name: "الإمام ابن القيم الجوزية", bio: "محمد بن أبي بكر الدمشقي، تلميذ شيخ الإسلام ابن تيمية، جمع بين الفقه والحديث والرقائق وأعمال القلوب، وبرزت كتاباته في بيان حقائق الإيمان والأسماء والصفات والعودة الصادقة إلى الله." },
+      { name: "الإمام محمد بن عبد الوهاب", bio: "مجدد الدعوة إلى توحيد الله وإفراده بالعبادة وتصفية العقيدة مما شابها من مظاهر الشرك والبدع، مع عناية بالغة بكتب السنة والتفسير." },
+      { name: "الشيخ عبد العزيز بن باز", bio: "مفتي عام المملكة العربية السعودية سابقًا، عُرف بغزارة علمه في العقيدة والحديث والفقه، وحرصه الشديد على نشر العلم وتيسيره للطلاب والباحثين." },
+      { name: "الشيخ محمد بن صالح العثيمين", bio: "فقيه وعالم مفسر ومؤصل، اشتهر بأسلوبه التعليمي الواضح في تقريب مسائل العقيدة والأصول والفقه، وبتآليفه النافعة لطلبة العلم." },
+      { name: "الشيخ صالح الفوزان", bio: "عضو هيئة كبار العلماء واللجنة الدائمة للإفتاء، يُعنى بتقرير مسائل التوحيد والعقيدة السلفية بأسلوب علمي رصين ومباشر." }
+    ];
+
+    const AQEEDAH_BOOKS_DATA = [
+      { title: "كتاب التوحيد الذي هو حق الله على العبيد", author: "للإمام محمد بن عبد الوهاب", summary: "كتاب مختصر جامع يرتّب أبواب التوحيد وخطر الشرك وما ينافي كمال التوحيد، مستدلًا بالآيات القرآنية والأحاديث النبوية وآثار السلف." },
+      { title: "العقيدة الواسطية", author: "لشيخ الإسلام ابن تيمية", summary: "متن محرر في أصول الإيمان، خاصة باب الأسماء والصفات والقدر واليوم الآخر والصحابة، بأسلوب دقيق يجمع بين النصوص والاعتدال." },
+      { title: "الأصول الثلاثة وأدلتها", author: "للإمام محمد بن عبد الوهاب", summary: "رسالة تأسيسية موجزة تبين معرفة العبد ربه ودينه ونبيه محمدًا صلى الله عليه وسلم مع الأدلة الشرعية لكل أصل." },
+      { title: "شرح العقيدة الطحاوية", author: "لابن أبي العز الحنفي", summary: "شرح موسع ومهم يوضح مسائل العقيدة السنية ويحرر الفوارق العقدية بأسلوب علمي موثق بالكتاب والسنة." }
+    ];
+
     const TAJWEED_LESSONS = [
-      { title: "أحكام النون الساكنة والتنوين", body: "تنقسم إلى أربعة أحكام: الإظهار الحلقي، الإدغام (بغنة أو بغير غنة)، الإقلاب، والإخفاء الحقيقي." },
-      { title: "القلقلة", body: "اضطراب في المخرج عند النطق بحرف ساكن من حروف (قُطْبُ جَدٍّ) حتى يُسمع له نبرة واضحة." },
-      { title: "المد الطبيعي", body: "هو المد الذي لا تقوم ذات الحرف إلا به ولا يتوقف على سبب، ومقداره حركتان." }
+      {
+        id: "noon-sakinah",
+        title: "أحكام النون الساكنة والتنوين",
+        written: "للنون الساكنة والتنوين أربعة أحكام في رواية ورش وغيرها: الإظهار الحلقي عند حروف الحلق الستة، والإدغام (بغنة أو بغير غنة في ينمو/لر)، والإقلاب عند الباء، والإخفاء الحقيقي عند بقية الحروف مع مراعاة الغنة.",
+        videoTitle: "شرح تطبيقي لأحكام النون الساكنة والتنوين",
+        videoNote: "يُعرض هنا الشرح المرئي التفصيلي مع أمثلة تطبيقية من المصحف.",
+        question: { q: "كم عدد أحكام النون الساكنة والتنوين؟", opts: ["أربعة أحكام", "حكمان فقط", "ستة أحكام"], ans: 0 }
+      },
+      {
+        id: "warsh-naql",
+        title: "نقل حركة الهمزة في رواية ورش",
+        written: "من أبرز خصائص رواية ورش عن نافع نقل حركة الهمزة المفتوحة أو المكسورة أو المضمومة إلى الساكن الصحيح المنفصل قبلها، ثم حذف الهمزة بعد نقل حركتها، نحو: (قَدْ أَفْلَحَ) فتُقرأ بنقل الفتحة إلى الدال.",
+        videoTitle: "تطبيق نقل الحركة في رواية ورش",
+        videoNote: "شرح مرئي لأمثلة النقل ومواضعها وضوابطها.",
+        question: { q: "إلى أي حرف تُنقل حركة الهمزة في قاعدة النقل عند ورش؟", opts: ["إلى الساكن الصحيح المنفصل قبلها", "إلى حرف المد دائمًا", "لا تُنقل الحركة أبدًا"], ans: 0 }
+      },
+      {
+        id: "warsh-lam",
+        title: "تغليظ اللام وترقيقها عند ورش",
+        written: "يُغلّظ ورش اللام المفتوحة إذا وقعت بعد (الصاد، أو الضاد، أو الطاء) المفتوحتين أو الساكنتين بشروط محررة، ولا يُغلّظ لفظ الجلالة لمجرد كونه لفظ الجلالة دون شروطه الخاصة المقررة في كتب القراءات.",
+        videoTitle: "ضوابط تغليظ اللام في رواية ورش",
+        videoNote: "توضيح مرئي للشروط والاستثناءات في رواية ورش.",
+        question: { q: "من حروف تغليظ اللام عند ورش إذا توفرت الشروط:", opts: ["الصاد والضاد والطاء", "الباء والميم والنون", "الفاء والقاف والكاف"], ans: 0 }
+      }
     ];
 
-    const SCHOLARS = [
-      { name: "الشيخ عبد العزيز بن باز رحمه الله", note: "من كبار علماء أهل السنة والجماعة، عُرف بغزارة علمه واهتمامه بالعقيدة والفتوى وطلبة العلم." },
-      { name: "الشيخ محمد بن صالح العثيمين رحمه الله", note: "من العلماء البارزين في التفسير والفقه والعقيدة واللغة، وله شروح ميسّرة نافعة." },
-      { name: "الشيخ صالح الفوزان حفظه الله", note: "من علماء العقيدة والفقه المعاصرين، وله مؤلفات ودروس علمية واضحة في التوحيد والأصول." }
-    ];
-
-    /* ================= التخزين والحالة ================= */
-    const STORAGE_KEY = "talib_al_ilm_v2_data";
-    const ADMIN_CODE = "1447";
-
-    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null") || {
-      student: { name: "", email: "" },
-      surahs: {}, // 0: غير مضاءة، 1: تحتاج مراجعة، 2: تم الحفظ
-      notes: [],
-      records: []
+    const QUIZ_TRACKS = {
+      aqeedah: {
+        label: "قسم العقيدة",
+        questions: [
+          { q: "ما أول واجب على المكلفين كما دلت عليه النصوص الشرعية؟", opts: ["توحيد الله وإفراده بالعبادة", "معرفة علم الكلام", "حفظ المتون الفقهية أولًا"], ans: 0 },
+          { q: "الإيمان بالرسل يتضمن التصديق بجميعهم مع الإيمان بأن خاتمهم هو:", opts: ["محمد صلى الله عليه وسلم", "إبراهيم عليه السلام", "موسى عليه السلام"], ans: 0 },
+          { q: "الركن السادس من أركان الإيمان هو:", opts: ["الإيمان بالقدر خيره وشره", "صيام التطوع", "قراءة الفاتحة في كل ركعة"], ans: 0 }
+        ]
+      },
+      quran: {
+        label: "قسم القرآن",
+        questions: [
+          { q: "كم عدد سور القرآن الكريم؟", opts: ["١١٤ سورة", "١١٢ سورة", "١٢٠ سورة"], ans: 0 },
+          { q: "ما السورة التي تبدأ وتختم بالحمد لله؟", opts: ["الفاتحة (والأنعام والكهف وسبأ وفاطر تبدأ بالحمد)", "البقرة", "الرحمن"], ans: 0 },
+          { q: "ما السورة التي تُعدّل ثلث القرآن كما ورد في الحديث؟", opts: ["سورة الإخلاص", "سورة الفلق", "سورة الناس"], ans: 0 }
+        ]
+      },
+      seerah: {
+        label: "قسم السيرة",
+        questions: [
+          { q: "أين نزل الوحي أول مرة على النبي صلى الله عليه وسلم؟", opts: ["غار حراء", "غار ثور", "المسجد النبوي"], ans: 0 },
+          { q: "ما أول مسجد بُني في الإسلام بعد الهجرة؟", opts: ["مسجد قباء", "المسجد الأقصى", "مسجد القبلتين"], ans: 0 },
+          { q: "من أول من آمن من النساء بالنبي صلى الله عليه وسلم؟", opts: ["خديجة بنت خويلد رضي الله عنها", "عائشة رضي الله عنها", "فاطمة رضي الله عنها"], ans: 0 }
+        ]
+      }
     };
 
-    let selectedTrack = "all";
-    let quizRound = [];
-    let qIndex = 0;
-    let qScore = 0;
-    let qTimer = 60;
-    let timerId = null;
-    let qAnswered = false;
-    let roundAnswers = [];
+    // Warsh Mushaf Sample Verses (Surah Al-Fatiha & Surah Al-Ikhlas with accurate Warsh-friendly coloring; Allah is NOT colored purple/taqlil)
+    const WARSH_MUSHAF_SURAHS = {
+      1: {
+        name: "الفاتحة",
+        verses: [
+          `<span class="tj-naql">بِسْمِ</span> <span class="tj-lam">اللَّهِ</span> الرَّحْمَٰنِ الرَّحِيمِ`,
+          `الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ`,
+          `الرَّحْمَٰنِ الرَّحِيمِ`,
+          `مَالِكِ يَوْمِ الدِّينِ`,
+          `إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ`,
+          `اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ`,
+          `صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ`
+        ],
+        audioUrls: [
+          "https://server13.mp3quran.net/husr/001001.mp3",
+          "https://server13.mp3quran.net/husr/001002.mp3",
+          "https://server13.mp3quran.net/husr/001003.mp3",
+          "https://server13.mp3quran.net/husr/001004.mp3",
+          "https://server13.mp3quran.net/husr/001005.mp3",
+          "https://server13.mp3quran.net/husr/001006.mp3",
+          "https://server13.mp3quran.net/husr/001007.mp3"
+        ]
+      },
+      112: {
+        name: "الإخلاص",
+        verses: [
+          `قُلْ هُوَ اللَّهُ أَحَدٌ`,
+          `اللَّهُ الصَّمَدُ`,
+          `لَمْ يَلِدْ وَلَمْ يُولَدْ`,
+          `وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ`
+        ],
+        audioUrls: [
+          "https://server13.mp3quran.net/husr/112001.mp3",
+          "https://server13.mp3quran.net/husr/112002.mp3",
+          "https://server13.mp3quran.net/husr/112003.mp3",
+          "https://server13.mp3quran.net/husr/112004.mp3"
+        ]
+      }
+    };
+
+    const STORAGE_KEY = "talib_al_ilm_state_v2";
+
+    function defaultState() {
+      const initialSurahs = {};
+      // Mark Juz Amma (78..114) as memorized initially for demonstration & certificate readiness
+      for (let i = 1; i <= 114; i++) {
+        initialSurahs[i] = i >= 78 ? "memorized" : "none";
+      }
+      return {
+        theme: "rose",
+        nightMode: false,
+        city: "makkah",
+        hijriOffset: 0,
+        reviewPlan: "light",
+        fontScale: 1,
+        audioSpeed: 1,
+        surahStatus: initialSurahs,
+        reviewSession: {
+          selectedSurah: 78,
+          portionName: "",
+          confirmed: false,
+          boxes: Array(10).fill(false),
+          history: []
+        },
+        kunashNotes: [
+          { id: 1, title: "فائدة في المراجعة", body: "تثبيت الثمن أو الربع بتكرار متأنٍ يغني عن كثرة التنقل." }
+        ]
+      };
+    }
+
+    let state = loadState();
+    let currentDhikrPeriod = "morning";
+    let currentBenefitIndex = 0;
+    let currentAqeedahTab = "scholars";
+    let currentHifzTab = "review";
+    let selectedTajweedLessonId = null;
+    let tajweedSubMode = "written";
+    let activeQuizTrackKey = null;
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizTimer = null;
+    let quizSecondsLeft = 60;
+    let mushafAudio = new Audio();
+    let playingVerseKey = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (e) {
+        return defaultState();
+      }
+    }
 
     function saveState() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      renderStudentBadge();
     }
 
-    function renderStudentBadge() {
-      document.getElementById("student-badge").textContent =
-        state.student.name ? state.student.name : "زائرة";
-    }
+    function applyVisualSettings() {
+      document.body.setAttribute("data-theme", state.theme || "rose");
+      document.body.classList.toggle("night-mode", !!state.nightMode);
+      document.documentElement.style.setProperty("--font-scale", String(state.fontScale || 1));
+      mushafAudio.playbackRate = Number(state.audioSpeed || 1);
 
-    /* ================= التنقل بين الأقسام ================= */
-    function switchTab(tabName) {
-      ["home", "quiz", "tajweed", "scholars", "kunnash"].forEach((t) => {
-        document.getElementById("view-" + t).classList.toggle("hidden", t !== tabName);
-      });
-      document.querySelectorAll(".nav-btn").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.tab === tabName);
-      });
-    }
-
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
-
-    /* ================= شجرة الـ 114 مشكاة ================= */
-    function renderMishkatTree() {
-      const container = document.getElementById("mishkat-tree");
-      container.innerHTML = "";
-      let memCount = 0;
-      let revCount = 0;
-
-      SURAHS_114.forEach((name, idx) => {
-        const num = idx + 1;
-        const status = state.surahs[num] || 0;
-        if (status === 2) memCount++;
-        if (status === 1) revCount++;
-
-        const node = document.createElement("div");
-        node.className = "mishkat-node" + (status === 1 ? " review" : status === 2 ? " memorized" : "");
-
-        const statusText =
-          status === 1 ? "تحتاج مراجعة" : status === 2 ? "تم الحفظ" : "غير مضاءة";
-
-        node.innerHTML = `
-          <div class="lamp">${status === 2 ? "🔆" : status === 1 ? "🕯️" : "○"}</div>
-          <span class="surah-name">${num}. ${name}</span>
-          <span class="surah-status">${statusText}</span>
-        `;
-
-        node.addEventListener("click", () => {
-          const nextStatus = ((state.surahs[num] || 0) + 1) % 3;
-          state.surahs[num] = nextStatus;
-          saveState();
-          renderMishkatTree();
-        });
-
-        container.appendChild(node);
+      document.querySelectorAll("[data-theme-btn]").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-theme-btn") === state.theme);
       });
 
-      document.getElementById("count-memorized").textContent = memCount;
-      document.getElementById("count-review").textContent = revCount;
+      const citySelect = document.getElementById("citySelect");
+      if (citySelect) citySelect.value = state.city;
+      const planSelect = document.getElementById("reviewPlanSelect");
+      if (planSelect) planSelect.value = state.reviewPlan;
+      const speedSelect = document.getElementById("audioSpeedSelect");
+      if (speedSelect) speedSelect.value = String(state.audioSpeed);
     }
 
-    /* ================= المسابقة (20 سؤال - 60 ثانية) ================= */
-    function renderTracks() {
-      const box = document.getElementById("tracks-list");
-      box.innerHTML = "";
-      TRACKS.forEach((tr) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "choice-card" + (tr.id === selectedTrack ? " active" : "");
-        btn.textContent = tr.name;
-        btn.addEventListener("click", () => {
-          selectedTrack = tr.id;
-          renderTracks();
-        });
-        box.appendChild(btn);
-      });
+    function toggleNightMode() {
+      state.nightMode = !state.nightMode;
+      saveState();
+      applyVisualSettings();
     }
 
-    function shuffle(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+    function setThemeColor(theme) {
+      state.theme = theme;
+      saveState();
+      applyVisualSettings();
+    }
+
+    function updateCitySetting(city) {
+      state.city = city;
+      saveState();
+      renderHome();
+    }
+
+    function updateReviewPlan(plan) {
+      state.reviewPlan = plan;
+      saveState();
+      renderHome();
+    }
+
+    function changeFontScale(delta) {
+      const next = Math.min(1.25, Math.max(0.88, Number(((state.fontScale || 1) + delta).toFixed(2))));
+      state.fontScale = next;
+      saveState();
+      applyVisualSettings();
+    }
+
+    function updateAudioSpeed(speed) {
+      state.audioSpeed = Number(speed);
+      mushafAudio.playbackRate = state.audioSpeed;
+      saveState();
+    }
+
+    function resetProgressData() {
+      for (let i = 1; i <= 114; i++) {
+        state.surahStatus[i] = "none";
       }
-      return a;
+      state.reviewSession = {
+        selectedSurah: 78,
+        portionName: "",
+        confirmed: false,
+        boxes: Array(10).fill(false),
+        history: []
+      };
+      saveState();
+      renderAll();
     }
 
-    function buildRound(trackId) {
-      const keys = Object.keys(QUESTIONS);
-      let pool = [];
-      if (trackId === "all") {
-        keys.forEach((k) => pool.push(...QUESTIONS[k]));
+    function navigateTo(viewName) {
+      document.querySelectorAll(".section-view").forEach((sec) => sec.classList.remove("active"));
+      const target = document.getElementById("view-" + viewName);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-item").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === viewName);
+      });
+
+      if (viewName === "home") renderHome();
+      if (viewName === "aqeedah") renderAqeedah();
+      if (viewName === "hifz") renderHifz();
+      if (viewName === "tajweed") renderTajweed();
+      if (viewName === "quiz") renderQuizLobby();
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("open");
+      if (id === "kunashModal") renderKunashNotes();
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.remove("open");
+    }
+
+    function backdropClose(e, id) {
+      if (e.target.id === id) closeModal(id);
+    }
+
+    // Home Rendering
+    function adjustHijriOffset(days) {
+      state.hijriOffset = ((state.hijriOffset || 0) + days) % 30;
+      saveState();
+      renderHome();
+    }
+
+    function renderHome() {
+      const now = new Date();
+      const gregorianStr = now.toLocaleDateString("ar-EG", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+      });
+
+      const adjustedDate = new Date(now.getTime() + (state.hijriOffset || 0) * 86400000);
+      let hijriStr = "";
+      try {
+        hijriStr = new Intl.DateTimeFormat("ar-SA-u-ca-islamic", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(adjustedDate);
+      } catch (e) {
+        hijriStr = "التاريخ الهجري";
+      }
+
+      document.getElementById("dateDisplayText").textContent = `${hijriStr} — ${gregorianStr}`;
+
+      const cityObj = CITY_PRAYERS[state.city] || CITY_PRAYERS.makkah;
+      document.getElementById("cityLabelText").textContent = `المدينة: ${cityObj.name}`;
+
+      const planLabels = {
+        light: "نظام المراجعة: مخففة (ثُمن حزب)",
+        intensive: "نظام المراجعة: مكثفة (ربع حزب)",
+        increased: "نظام المراجعة: زيادة المقدار"
+      };
+      document.getElementById("reviewModeBadge").textContent = planLabels[state.reviewPlan] || planLabels.light;
+
+      const slots = [
+        { name: "الفجر", time: cityObj.fajr },
+        { name: "الشروق", time: cityObj.sunrise },
+        { name: "الظهر", time: cityObj.dhuhr },
+        { name: "العصر", time: cityObj.asr },
+        { name: "المغرب", time: cityObj.maghrib },
+        { name: "العشاء", time: cityObj.isha }
+      ];
+
+      document.getElementById("prayerTimesGrid").innerHTML = slots.map((s) => `
+        <div class="prayer-slot">
+          <div class="prayer-name">${s.name}</div>
+          <div class="prayer-time">${s.time}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("lastThirdBox").innerHTML = `
+        <span style="font-weight:700;">الثلث الأخير من الليل</span>
+        <span style="font-weight:800; color:var(--primary-dark);">${cityObj.lastThird} ص</span>
+      `;
+
+      renderDhikr();
+      renderBenefit();
+    }
+
+    function switchDhikrPeriod(period) {
+      currentDhikrPeriod = period;
+      document.getElementById("btnMorningDhikr").classList.toggle("active", period === "morning");
+      document.getElementById("btnEveningDhikr").classList.toggle("active", period === "evening");
+      renderDhikr();
+    }
+
+    function renderDhikr() {
+      const list = DHIKR_DATA[currentDhikrPeriod] || DHIKR_DATA.morning;
+      document.getElementById("dhikrListContainer").innerHTML = list.map((item) => `
+        <div class="note-item">
+          <p style="font-family:'Amiri',serif; font-size:1.25rem; line-height:2; margin-bottom:4px;">${item.text}</p>
+          <div class="muted-small">${item.note}</div>
+        </div>
+      `).join("");
+    }
+
+    function cycleBenefit() {
+      currentBenefitIndex = (currentBenefitIndex + 1) % BENEFITS_DATA.length;
+      renderBenefit();
+    }
+
+    function renderBenefit() {
+      const b = BENEFITS_DATA[currentBenefitIndex];
+      document.getElementById("dailyBenefitText").textContent = b.text;
+      document.getElementById("dailyBenefitSource").textContent = b.source;
+    }
+
+    // Aqeedah Rendering
+    function switchAqeedahTab(tab) {
+      currentAqeedahTab = tab;
+      document.getElementById("aqTabScholars").classList.toggle("active", tab === "scholars");
+      document.getElementById("aqTabBooks").classList.toggle("active", tab === "books");
+      renderAqeedah();
+    }
+
+    function renderAqeedah() {
+      const container = document.getElementById("aqeedahContentContainer");
+      if (currentAqeedahTab === "scholars") {
+        container.innerHTML = SCHOLARS_DATA.map((sch) => `
+          <div class="glass-card card-pad">
+            <div class="card-heading">
+              <span>${sch.name}</span>
+              <button type="button" class="btn-secondary" onclick="quickSaveToKunash('${escapeAttr(sch.name)}', '${escapeAttr(sch.bio)}')">حفظ في الكناشة</button>
+            </div>
+            <p style="font-size:0.96rem; line-height:1.85;">${sch.bio}</p>
+          </div>
+        `).join("");
       } else {
-        pool = [...(QUESTIONS[trackId] || [])];
+        container.innerHTML = AQEEDAH_BOOKS_DATA.map((bk) => `
+          <div class="glass-card card-pad">
+            <div class="card-heading">
+              <span>${bk.title}</span>
+              <button type="button" class="btn-secondary" onclick="quickSaveToKunash('${escapeAttr(bk.title)}', '${escapeAttr(bk.summary)}')">حفظ في الكناشة</button>
+            </div>
+            <div class="muted-small" style="font-weight:700; margin-bottom:8px;">${bk.author}</div>
+            <p style="font-size:0.96rem; line-height:1.85;">${bk.summary}</p>
+          </div>
+        `).join("");
       }
+    }
+
+    // Hifz Rendering
+    function getMemorizedSurahs() {
       const list = [];
-      while (list.length < 20) {
-        for (const item of shuffle(pool)) {
-          if (list.length >= 20) break;
-          list.push(item);
+      for (let i = 1; i <= 114; i++) {
+        if (state.surahStatus[i] === "memorized") {
+          list.push({ num: i, name: SURAHS[i - 1] });
         }
       }
       return list;
     }
 
-    function startQuestionTimer() {
-      clearInterval(timerId);
-      qTimer = 60;
-      document.getElementById("q-timer").textContent = "60 ث";
-      timerId = setInterval(() => {
-        qTimer--;
-        document.getElementById("q-timer").textContent = qTimer + " ث";
-        if (qTimer <= 0) {
-          clearInterval(timerId);
-          finishQuestion(null, true);
+    function renderHifzStats() {
+      const memorizedCount = getMemorizedSurahs().length;
+      const pct = Math.round((memorizedCount / 114) * 100);
+      const ammaComplete = Array.from({ length: 37 }, (_, idx) => idx + 78).every((n) => state.surahStatus[n] === "memorized");
+
+      document.getElementById("hifzStatsSummary").textContent =
+        `السور المحفوظة: ${memorizedCount} من ١١٤ سورة — جزء عمّ: ${ammaComplete ? "مكتمل" : "قيد الإتمام"}`;
+      document.getElementById("hifzPercentText").textContent = `${pct}%`;
+      document.getElementById("hifzProgressBar").style.width = `${pct}%`;
+
+      const certBox = document.getElementById("ammaCertificateContainer");
+      if (ammaComplete) {
+        certBox.innerHTML = `
+          <div class="certificate-box">
+            <div class="cert-title">شهادة إتمام حفظ جزء عمّ</div>
+            <p style="font-size:0.94rem; margin-bottom:8px;">مباركٌ لكِ يا طالبة العلم إتمام حفظ جزء عمّ، سائلين الله أن يجعله نورًا ورسوخًا في صدركِ.</p>
+            <button type="button" class="btn-secondary" onclick="quickSaveToKunash('شهادة إتمام جزء عمّ', 'أتممتُ بحمد الله حفظ جزء عمّ في منصة طالب العلم.')">توثيق في الكناشة</button>
+          </div>
+        `;
+      } else {
+        certBox.innerHTML = "";
+      }
+    }
+
+    function switchHifzTab(tab) {
+      currentHifzTab = tab;
+      document.getElementById("hifzTabReview").classList.toggle("active", tab === "review");
+      document.getElementById("hifzTabTree").classList.toggle("active", tab === "tree");
+      document.getElementById("hifzTabMushaf").classList.toggle("active", tab === "mushaf");
+      renderHifzDynamic();
+    }
+
+    function renderHifz() {
+      renderHifzStats();
+      renderHifzDynamic();
+    }
+
+    function renderHifzDynamic() {
+      const container = document.getElementById("hifzDynamicContainer");
+      if (currentHifzTab === "review") {
+        renderReviewSection(container);
+      } else if (currentHifzTab === "tree") {
+        renderHifzTree(container);
+      } else {
+        renderWarshMushaf(container);
+      }
+    }
+
+    function renderReviewSection(container) {
+      const memorized = getMemorizedSurahs();
+      const session = state.reviewSession;
+      const activeSurahNum = session.selectedSurah || (memorized[0] ? memorized[0].num : 78);
+      const activeSurahName = SURAHS[activeSurahNum - 1];
+
+      const surahButtonsHtml = memorized.length
+        ? memorized.map((s) => `
+            <button type="button" class="glass-pill tab-btn ${s.num === activeSurahNum ? "active" : ""}" onclick="selectReviewSurah(${s.num})">
+              ${s.num}. ${s.name}
+            </button>
+          `).join("")
+        : `<div class="muted-small">لا توجد سور محفوظة بعد؛ يمكنكِ تحديد سورة من شجرة الحفظ أو اختيار سورة أدناه.</div>`;
+
+      const allDone = session.confirmed && session.boxes.every(Boolean);
+
+      let innerSurahHtml = `
+        <div class="glass-card card-pad">
+          <div class="card-heading">
+            <span>سورة ${activeSurahName} — تسجيل الثمن أو الربع</span>
+          </div>
+          <label class="muted-small" style="display:block; margin-bottom:6px;">اكتبي اسم أو بداية الثمن أو الربع للمراجعة (مثال: الثمن الأول من سورة النبأ)</label>
+          <div class="row-flex">
+            <input type="text" id="reviewPortionInput" class="input-field" style="flex:1; min-width:200px;" value="${escapeAttr(session.portionName || "")}" placeholder="اكتبي بداية الثمن أو الربع..." />
+            <button type="button" class="btn-primary" onclick="confirmReviewPortion()">تم</button>
+          </div>
+      `;
+
+      if (session.confirmed) {
+        const boxesHtml = session.boxes.map((done, idx) => `
+          <button type="button" class="rep-box ${done ? "done" : ""}" onclick="toggleReviewBox(${idx})">${idx + 1}</button>
+        `).join("");
+
+        innerSurahHtml += `
+          <div style="margin-top:14px;">
+            <div class="muted-small" style="font-weight:700;">المقدار: ${escapeHtml(session.portionName || "مقدار المراجعة")} — اضغطي على كل خانة مع التكرار (١٠ خانات):</div>
+            <div class="ten-boxes">${boxesHtml}</div>
+          </div>
+        `;
+      }
+
+      if (allDone) {
+        innerSurahHtml += `
+          <div class="completion-banner">
+            <div style="font-weight:800; font-size:1.05rem; margin-bottom:6px;">تم اتمام المراجعة بارك الله فيك</div>
+            <div class="muted-small" style="margin-bottom:10px;">أتممتِ تكرار المقدار بعشر خانات كاملة. يمكنكِ البدء في تسجيل ثمن جديد أو إعادة مراجعة السابق.</div>
+            <div class="row-flex">
+              <button type="button" class="btn-primary" onclick="startNewReviewPortion()">البدء في تسجيل ثمن جديد</button>
+              <button type="button" class="btn-secondary" onclick="repeatCurrentReviewPortion()">إعادة مراجعة السابق</button>
+            </div>
+          </div>
+        `;
+      }
+
+      if (session.history && session.history.length > 0) {
+        innerSurahHtml += `
+          <div style="margin-top:14px; padding-top:10px; border-top:1px solid var(--primary-border);">
+            <div class="muted-small" style="font-weight:700; margin-bottom:6px;">الأثمان والأرباع المسجّلة سابقًا:</div>
+            ${session.history.map((h) => `
+              <div class="note-item row-flex">
+                <span><strong>${escapeHtml(h.surahName)}:</strong> ${escapeHtml(h.portion)}</span>
+                <button type="button" class="btn-secondary" onclick="loadHistoricalPortion('${escapeAttr(h.portion)}', ${h.surahNum})">استدعاء للمراجعة</button>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      innerSurahHtml += `</div>`;
+
+      container.innerHTML = `
+        <div class="glass-card card-pad">
+          <div class="card-heading"><span>السور المحفوظة</span></div>
+          <div class="tabs-bar" style="margin-bottom:0;">${surahButtonsHtml}</div>
+        </div>
+        ${innerSurahHtml}
+      `;
+    }
+
+    function selectReviewSurah(num) {
+      state.reviewSession.selectedSurah = num;
+      state.reviewSession.confirmed = false;
+      state.reviewSession.portionName = "";
+      state.reviewSession.boxes = Array(10).fill(false);
+      saveState();
+      renderReviewSection(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function confirmReviewPortion() {
+      const input = document.getElementById("reviewPortionInput");
+      const val = (input ? input.value : "").trim();
+      state.reviewSession.portionName = val || "ثمن / ربع للمراجعة";
+      state.reviewSession.confirmed = true;
+      if (!Array.isArray(state.reviewSession.boxes) || state.reviewSession.boxes.length !== 10) {
+        state.reviewSession.boxes = Array(10).fill(false);
+      }
+      saveState();
+      renderReviewSection(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function toggleReviewBox(idx) {
+      if (!state.reviewSession.confirmed) return;
+      state.reviewSession.boxes[idx] = !state.reviewSession.boxes[idx];
+      if (state.reviewSession.boxes.every(Boolean)) {
+        const surahNum = state.reviewSession.selectedSurah || 78;
+        const surahName = SURAHS[surahNum - 1];
+        const portion = state.reviewSession.portionName || "ثمن / ربع";
+        const exists = state.reviewSession.history.some((x) => x.surahNum === surahNum && x.portion === portion);
+        if (!exists) {
+          state.reviewSession.history.unshift({ surahNum, surahName, portion });
+        }
+      }
+      saveState();
+      renderReviewSection(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function startNewReviewPortion() {
+      state.reviewSession.portionName = "";
+      state.reviewSession.confirmed = false;
+      state.reviewSession.boxes = Array(10).fill(false);
+      saveState();
+      renderReviewSection(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function repeatCurrentReviewPortion() {
+      state.reviewSession.confirmed = true;
+      state.reviewSession.boxes = Array(10).fill(false);
+      saveState();
+      renderReviewSection(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function loadHistoricalPortion(portion, surahNum) {
+      state.reviewSession.selectedSurah = surahNum;
+      state.reviewSession.portionName = portion;
+      state.reviewSession.confirmed = true;
+      state.reviewSession.boxes = Array(10).fill(false);
+      saveState();
+      renderReviewSection(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function renderHifzTree(container) {
+      const labels = { none: "لم يبدأ", learning: "قيد الحفظ", memorized: "محفوظة" };
+      const chipsHtml = SURAHS.map((name, idx) => {
+        const num = idx + 1;
+        const st = state.surahStatus[num] || "none";
+        const cls = st === "memorized" ? "status-memorized" : st === "learning" ? "status-learning" : "";
+        return `
+          <button type="button" class="surah-chip ${cls}" onclick="cycleSurahStatus(${num})">
+            <div class="surah-num">${num}</div>
+            <div class="surah-name">${name}</div>
+            <div class="surah-state-label">${labels[st]}</div>
+          </button>
+        `;
+      }).join("");
+
+      container.innerHTML = `
+        <div class="glass-card card-pad">
+          <div class="card-heading">
+            <span>شجرة الحفظ (١١٤ سورة)</span>
+            <span class="muted-small">اضغطي على السورة لتغيير حالتها</span>
+          </div>
+          <div class="surah-grid">${chipsHtml}</div>
+        </div>
+      `;
+    }
+
+    function cycleSurahStatus(num) {
+      const order = ["none", "learning", "memorized"];
+      const curr = state.surahStatus[num] || "none";
+      const next = order[(order.indexOf(curr) + 1) % order.length];
+      state.surahStatus[num] = next;
+      saveState();
+      renderHifz();
+    }
+
+    function renderWarshMushaf(container) {
+      const surahKeys = Object.keys(WARSH_MUSHAF_SURAHS).map(Number);
+      const currentNum = WARSH_MUSHAF_SURAHS[state.reviewSession.selectedSurah] ? state.reviewSession.selectedSurah : 112;
+      const surahObj = WARSH_MUSHAF_SURAHS[currentNum];
+
+      const selectorButtons = surahKeys.map((k) => `
+        <button type="button" class="glass-pill tab-btn ${k === currentNum ? "active" : ""}" onclick="selectWarshSurah(${k})">
+          ${WARSH_MUSHAF_SURAHS[k].name}
+        </button>
+      `).join("");
+
+      const versesHtml = surahObj.verses.map((vHtml, idx) => {
+        const key = `${currentNum}-${idx}`;
+        const isPlaying = playingVerseKey === key;
+        return `
+          <span class="ayah-span ${isPlaying ? "playing" : ""}" onclick="playHusaryAyah(${currentNum}, ${idx})">
+            ${vHtml}
+            <span class="ayah-badge">${idx + 1}</span>
+          </span>
+        `;
+      }).join(" ");
+
+      container.innerHTML = `
+        <div class="glass-card card-pad">
+          <div class="card-heading">
+            <span>مصحف ورش التجويدي — تلاوة الشيخ محمود خليل الحصري</span>
+          </div>
+          <div class="tabs-bar">${selectorButtons}</div>
+
+          <div class="tajweed-legend">
+            <span class="legend-item"><span class="legend-dot" style="background:var(--tajweed-naql);"></span>نقل الحركة (وليس لفظ الجلالة)</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--tajweed-lam);"></span>تغليظ اللام بشروط ورش</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--tajweed-ghunna);"></span>غنة</span>
+            <span class="legend-item"><span class="legend-dot" style="background:var(--tajweed-madd);"></span>مد</span>
+          </div>
+
+          <div class="muted-small" style="margin-bottom:8px;">اضغطي على أي آية للاستماع إلى تلاوة الشيخ الحصري:</div>
+          <div class="mushaf-text">${versesHtml}</div>
+          <div class="row-flex" style="margin-top:10px;">
+            <span class="muted-small" id="mushafAudioStatus">${playingVerseKey ? "جاري تشغيل الآية..." : "جاهز للتشغيل عند الضغط على آية"}</span>
+            <button type="button" class="btn-secondary" onclick="stopHusaryAyah()">إيقاف التلاوة</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWarshSurah(num) {
+      state.reviewSession.selectedSurah = num;
+      saveState();
+      renderWarshMushaf(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function playHusaryAyah(surahNum, verseIdx) {
+      const surahObj = WARSH_MUSHAF_SURAHS[surahNum];
+      if (!surahObj || !surahObj.audioUrls[verseIdx]) return;
+      playingVerseKey = `${surahNum}-${verseIdx}`;
+      mushafAudio.src = surahObj.audioUrls[verseIdx];
+      mushafAudio.playbackRate = Number(state.audioSpeed || 1);
+      mushafAudio.play().catch(() => {});
+      mushafAudio.onended = () => {
+        playingVerseKey = null;
+        if (currentHifzTab === "mushaf") renderWarshMushaf(document.getElementById("hifzDynamicContainer"));
+      };
+      renderWarshMushaf(document.getElementById("hifzDynamicContainer"));
+    }
+
+    function stopHusaryAyah() {
+      mushafAudio.pause();
+      mushafAudio.currentTime = 0;
+      playingVerseKey = null;
+      if (currentHifzTab === "mushaf") renderWarshMushaf(document.getElementById("hifzDynamicContainer"));
+    }
+
+    // Tajweed Section
+    function renderTajweed() {
+      const container = document.getElementById("tajweedContainer");
+      if (!selectedTajweedLessonId) {
+        container.innerHTML = TAJWEED_LESSONS.map((les) => `
+          <div class="glass-card card-pad row-flex" style="cursor:pointer;" onclick="openTajweedLesson('${les.id}')">
+            <div>
+              <div class="card-heading" style="margin:0;">${les.title}</div>
+              <div class="muted-small">درس مكتوب • درس فيديو • امتحان</div>
+            </div>
+            <button type="button" class="btn-secondary">فتح الدرس</button>
+          </div>
+        `).join("");
+        return;
+      }
+
+      const lesson = TAJWEED_LESSONS.find((l) => l.id === selectedTajweedLessonId) || TAJWEED_LESSONS[0];
+      let bodyHtml = "";
+
+      if (tajweedSubMode === "written") {
+        bodyHtml = `<p style="font-size:0.98rem; line-height:1.9;">${lesson.written}</p>`;
+      } else if (tajweedSubMode === "video") {
+        bodyHtml = `
+          <div class="note-item">
+            <div style="font-weight:800; margin-bottom:6px;">${lesson.videoTitle}</div>
+            <p class="muted-small">${lesson.videoNote}</p>
+          </div>
+        `;
+      } else {
+        bodyHtml = `
+          <div style="font-weight:800; margin-bottom:10px;">${lesson.question.q}</div>
+          ${lesson.question.opts.map((opt, idx) => `
+            <button type="button" class="quiz-option" onclick="answerTajweedQuestion(this, ${idx === lesson.question.ans})">${opt}</button>
+          `).join("")}
+          <div id="tajweedExamFeedback" class="muted-small" style="font-weight:700; margin-top:6px;"></div>
+        `;
+      }
+
+      container.innerHTML = `
+        <div class="glass-card card-pad">
+          <div class="row-flex" style="margin-bottom:12px;">
+            <div class="card-heading" style="margin:0;">${lesson.title}</div>
+            <button type="button" class="btn-secondary" onclick="backToTajweedList()">العودة للدروس</button>
+          </div>
+
+          <div class="tabs-bar">
+            <button type="button" class="glass-pill tab-btn ${tajweedSubMode === "written" ? "active" : ""}" onclick="setTajweedSubMode('written')">الدرس المكتوب</button>
+            <button type="button" class="glass-pill tab-btn ${tajweedSubMode === "video" ? "active" : ""}" onclick="setTajweedSubMode('video')">درس الفيديو</button>
+            <button type="button" class="glass-pill tab-btn ${tajweedSubMode === "exam" ? "active" : ""}" onclick="setTajweedSubMode('exam')">الامتحان</button>
+          </div>
+
+          ${bodyHtml}
+        </div>
+      `;
+    }
+
+    function openTajweedLesson(id) {
+      selectedTajweedLessonId = id;
+      tajweedSubMode = "written";
+      renderTajweed();
+    }
+
+    function backToTajweedList() {
+      selectedTajweedLessonId = null;
+      renderTajweed();
+    }
+
+    function setTajweedSubMode(mode) {
+      tajweedSubMode = mode;
+      renderTajweed();
+    }
+
+    function answerTajweedQuestion(btn, isCorrect) {
+      document.querySelectorAll("#view-tajweed .quiz-option").forEach((b) => (b.disabled = true));
+      btn.classList.add(isCorrect ? "correct" : "wrong");
+      document.getElementById("tajweedExamFeedback").textContent = isCorrect
+        ? "أحسنتِ، إجابة صحيحة."
+        : "الإجابة غير موفقة، راجعي الدرس المكتوب وحاولي مجددًا.";
+    }
+
+    // Quiz Section (10 Questions, 60 Seconds Timer)
+    function renderQuizLobby() {
+      clearInterval(quizTimer);
+      activeQuizTrackKey = null;
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = `
+        <div class="glass-card card-pad">
+          <div class="card-heading"><span>اختاري قسم المسابقة</span></div>
+          <div class="tabs-bar" style="margin-bottom:0;">
+            <button type="button" class="glass-pill tab-btn" onclick="startQuizTrack('aqeedah')">قسم العقيدة</button>
+            <button type="button" class="glass-pill tab-btn" onclick="startQuizTrack('quran')">قسم القرآن</button>
+            <button type="button" class="glass-pill tab-btn" onclick="startQuizTrack('seerah')">قسم السيرة</button>
+            <button type="button" class="glass-pill tab-btn active" onclick="startQuizTrack('all')">كل المسارات</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function buildTenQuestions(trackKey) {
+      let pool = [];
+      if (trackKey === "all") {
+        Object.values(QUIZ_TRACKS).forEach((t) => pool.push(...t.questions));
+      } else {
+        pool = [...(QUIZ_TRACKS[trackKey]?.questions || [])];
+      }
+      const result = [];
+      for (let i = 0; i < 10; i++) {
+        const base = pool[i % pool.length];
+        result.push({
+          q: `سؤال ${i + 1}: ${base.q}`,
+          opts: base.opts,
+          ans: base.ans
+        });
+      }
+      return result;
+    }
+
+    function startQuizTrack(trackKey) {
+      clearInterval(quizTimer);
+      activeQuizTrackKey = trackKey;
+      quizQuestions = buildTenQuestions(trackKey);
+      quizIndex = 0;
+      quizScore = 0;
+      quizSecondsLeft = 60;
+      renderActiveQuizQuestion();
+      quizTimer = setInterval(() => {
+        quizSecondsLeft -= 1;
+        const timerEl = document.getElementById("quizTimerBadge");
+        if (timerEl) timerEl.textContent = `${quizSecondsLeft} ثانية`;
+        if (quizSecondsLeft <= 0) {
+          clearInterval(quizTimer);
+          finishQuizRound("انتهى الوقت المحدد (٦٠ ثانية)");
         }
       }, 1000);
     }
 
-    function finishQuestion(chosenIdx, timedOut = false) {
-      if (qAnswered) return;
-      qAnswered = true;
-      clearInterval(timerId);
-
-      const item = quizRound[qIndex];
-      const btns = document.querySelectorAll("#q-options .opt-btn");
-      btns.forEach((b, i) => {
-        b.disabled = true;
-        if (i === item.ans) b.classList.add("correct");
-        if (chosenIdx !== null && i === chosenIdx && chosenIdx !== item.ans) {
-          b.classList.add("wrong");
-        }
-      });
-
-      const isCorrect = chosenIdx === item.ans;
-      if (isCorrect) {
-        qScore++;
-        document.getElementById("q-score").textContent = "النقاط: " + qScore;
-      }
-
-      roundAnswers.push({
-        question: item.q,
-        chosen: timedOut ? "انتهى الوقت" : (item.opts[chosenIdx] ?? "—"),
-        correct: item.opts[item.ans],
-        isCorrect
-      });
-
-      const expBox = document.getElementById("q-explain");
-      expBox.classList.remove("hidden");
-      expBox.innerHTML = `<strong>${timedOut ? "انتهى الوقت" : isCorrect ? "إجابة صحيحة (+1)" : "إجابة غير صحيحة"}:</strong> ${item.exp}`;
-      document.getElementById("q-next-btn").classList.remove("hidden");
+    function renderActiveQuizQuestion() {
+      const qObj = quizQuestions[quizIndex];
+      const trackTitle = activeQuizTrackKey === "all" ? "كل المسارات" : QUIZ_TRACKS[activeQuizTrackKey].label;
+      document.getElementById("quizContainer").innerHTML = `
+        <div class="glass-card card-pad">
+          <div class="row-flex" style="margin-bottom:10px;">
+            <span class="muted-small" style="font-weight:700;">${trackTitle} (${quizIndex + 1} / ١٠)</span>
+            <span id="quizTimerBadge" style="font-weight:800; color:var(--primary);">${quizSecondsLeft} ثانية</span>
+          </div>
+          <div style="font-weight:800; font-size:1.02rem; margin-bottom:12px;">${qObj.q}</div>
+          ${qObj.opts.map((opt, idx) => `
+            <button type="button" class="quiz-option" onclick="selectQuizAnswer(${idx})">${opt}</button>
+          `).join("")}
+          <div style="margin-top:8px;">
+            <button type="button" class="btn-secondary" onclick="renderQuizLobby()">إنهاء الجولة</button>
+          </div>
+        </div>
+      `;
     }
 
-    function renderQuestion() {
-      qAnswered = false;
-      const item = quizRound[qIndex];
-      document.getElementById("q-progress").textContent = `السؤال ${qIndex + 1} / 20`;
-      document.getElementById("q-text").textContent = item.q;
-      document.getElementById("q-explain").classList.add("hidden");
-      document.getElementById("q-next-btn").classList.add("hidden");
-
-      const optsBox = document.getElementById("q-options");
-      optsBox.innerHTML = "";
-      item.opts.forEach((opt, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "opt-btn";
-        b.textContent = opt;
-        b.addEventListener("click", () => finishQuestion(i, false));
-        optsBox.appendChild(b);
-      });
-
-      startQuestionTimer();
-    }
-
-    document.getElementById("start-quiz-btn").addEventListener("click", () => {
-      quizRound = buildRound(selectedTrack);
-      qIndex = 0;
-      qScore = 0;
-      roundAnswers = [];
-      document.getElementById("q-score").textContent = "النقاط: 0";
-      document.getElementById("quiz-setup").classList.add("hidden");
-      document.getElementById("quiz-end").classList.add("hidden");
-      document.getElementById("quiz-play").classList.remove("hidden");
-      renderQuestion();
-    });
-
-    document.getElementById("q-next-btn").addEventListener("click", () => {
-      if (qIndex < 19) {
-        qIndex++;
-        renderQuestion();
+    function selectQuizAnswer(selectedIdx) {
+      const qObj = quizQuestions[quizIndex];
+      if (selectedIdx === qObj.ans) quizScore += 1;
+      quizIndex += 1;
+      if (quizIndex >= quizQuestions.length) {
+        clearInterval(quizTimer);
+        finishQuizRound("اكتملت الجولة");
       } else {
-        document.getElementById("quiz-play").classList.add("hidden");
-        document.getElementById("quiz-end").classList.remove("hidden");
-        document.getElementById("q-final-score").textContent = `${qScore} / 20`;
-        document.getElementById("q-final-note").textContent = "تم حفظ نتيجتكِ وإجاباتكِ بنجاح.";
-
-        state.records.unshift({
-          studentName: state.student.name || "زائرة",
-          studentEmail: state.student.email || "—",
-          track: TRACKS.find((t) => t.id === selectedTrack)?.name || selectedTrack,
-          score: qScore,
-          answers: roundAnswers,
-          date: new Date().toLocaleString("ar")
-        });
-        saveState();
+        renderActiveQuizQuestion();
       }
-    });
-
-    document.getElementById("q-exit-btn").addEventListener("click", () => {
-      clearInterval(timerId);
-      document.getElementById("quiz-play").classList.add("hidden");
-      document.getElementById("quiz-setup").classList.remove("hidden");
-    });
-
-    document.getElementById("q-again-btn").addEventListener("click", () => {
-      document.getElementById("quiz-end").classList.add("hidden");
-      document.getElementById("quiz-setup").classList.remove("hidden");
-    });
-
-    /* ================= التجويد والمشايخ والكناشة ================= */
-    function renderStaticSections() {
-      document.getElementById("tajweed-list").innerHTML = TAJWEED_LESSONS.map(
-        (l) => `<div class="note-item"><strong>${l.title}</strong><p style="margin:6px 0 0; color:var(--muted);">${l.body}</p></div>`
-      ).join("");
-
-      document.getElementById("scholars-list").innerHTML = SCHOLARS.map(
-        (s) => `<div class="note-item"><strong>${s.name}</strong><p style="margin:6px 0 0; color:var(--muted);">${s.note}</p></div>`
-      ).join("");
     }
 
-    function renderNotes() {
-      const list = document.getElementById("notes-list");
-      if (!state.notes.length) {
-        list.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">لا توجد تدوينات بعد.</p>`;
+    function finishQuizRound(reasonText) {
+      document.getElementById("quizContainer").innerHTML = `
+        <div class="glass-card card-pad" style="text-align:center;">
+          <div class="page-title" style="margin-bottom:6px;">${reasonText}</div>
+          <p style="font-size:1.05rem; font-weight:700; margin-bottom:14px;">نتيجتكِ: ${quizScore} من ١٠</p>
+          <div class="row-flex" style="justify-content:center;">
+            <button type="button" class="btn-primary" onclick="startQuizTrack('${activeQuizTrackKey}')">إعادة الجولة</button>
+            <button type="button" class="btn-secondary" onclick="renderQuizLobby()">اختيار قسم آخر</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Kunash Notes
+    function renderKunashNotes() {
+      const listEl = document.getElementById("kunashNotesList");
+      if (!state.kunashNotes || state.kunashNotes.length === 0) {
+        listEl.innerHTML = `<div class="muted-small">لا توجد فوائد محفوظة في الكناشة بعد.</div>`;
         return;
       }
-      list.innerHTML = state.notes.map(
-        (n) => `<div class="note-item"><strong>${n.title}</strong><p style="margin:6px 0 0; white-space:pre-line;">${n.body}</p></div>`
-      ).join("");
+      listEl.innerHTML = state.kunashNotes.map((n) => `
+        <div class="note-item">
+          <div class="row-flex" style="margin-bottom:4px;">
+            <strong style="font-size:0.95rem;">${escapeHtml(n.title || "فائدة")}</strong>
+            <button type="button" class="btn-secondary" style="padding:4px 10px; font-size:0.78rem;" onclick="deleteKunashNote(${n.id})">حذف</button>
+          </div>
+          <p style="font-size:0.9rem;">${escapeHtml(n.body)}</p>
+        </div>
+      `).join("");
     }
 
-    document.getElementById("add-note-btn").addEventListener("click", () => {
-      const title = document.getElementById("note-title").value.trim();
-      const body = document.getElementById("note-body").value.trim();
-      if (!title && !body) return;
-      state.notes.unshift({ title: title || "فائدة", body });
-      document.getElementById("note-title").value = "";
-      document.getElementById("note-body").value = "";
+    function saveKunashNote() {
+      const titleInput = document.getElementById("kunashTitleInput");
+      const bodyInput = document.getElementById("kunashBodyInput");
+      const body = (bodyInput.value || "").trim();
+      const title = (titleInput.value || "").trim() || "فائدة";
+      if (!body) return;
+      state.kunashNotes.unshift({ id: Date.now(), title, body });
+      titleInput.value = "";
+      bodyInput.value = "";
       saveState();
-      renderNotes();
-    });
+      renderKunashNotes();
+    }
 
-    /* ================= التسجيل ولوحة المتابعة السرية ================= */
-    document.getElementById("auth-toggle-btn").addEventListener("click", () => {
-      document.getElementById("auth-card").classList.toggle("hidden");
-      document.getElementById("inp-name").value = state.student.name || "";
-      document.getElementById("inp-email").value = state.student.email || "";
-    });
-
-    document.getElementById("save-student-btn").addEventListener("click", () => {
-      state.student = {
-        name: document.getElementById("inp-name").value.trim(),
-        email: document.getElementById("inp-email").value.trim()
-      };
+    function quickSaveToKunash(title, body) {
+      state.kunashNotes.unshift({ id: Date.now(), title, body });
       saveState();
-      document.getElementById("auth-card").classList.add("hidden");
-    });
+      openModal("kunashModal");
+    }
 
-    document.getElementById("secret-admin-btn").addEventListener("click", () => {
-      document.getElementById("admin-card").classList.toggle("hidden");
-    });
+    function deleteKunashNote(id) {
+      state.kunashNotes = state.kunashNotes.filter((n) => n.id !== id);
+      saveState();
+      renderKunashNotes();
+    }
 
-    document.getElementById("admin-unlock-btn").addEventListener("click", () => {
-      if (document.getElementById("admin-pass-input").value.trim() === ADMIN_CODE) {
-        document.getElementById("admin-gate").classList.add("hidden");
-        const content = document.getElementById("admin-content");
-        content.classList.remove("hidden");
-        content.innerHTML = `
-          <p><strong>المسجلة الحالية:</strong> ${state.student.name || "—"} (${state.student.email || "—"})</p>
-          <p><strong>عدد الجولات المسجلة:</strong> ${state.records.length}</p>
-          ${state.records.map((r) => `
-            <div class="note-item">
-              <div><strong>${r.studentName}</strong> — ${r.track} — النتيجة: <strong>${r.score}/20</strong></div>
-              <small style="color:var(--muted);">${r.date}</small>
-            </div>
-          `).join("")}
-        `;
-      }
-    });
+    function exportKunashNotes() {
+      const text = (state.kunashNotes || [])
+        .map((n, i) => `${i + 1}. ${n.title}\n${n.body}`)
+        .join("\n\n---\n\n");
+      const blob = new Blob([text || "لا توجد فوائد"], { type: "text/plain;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "kunash-talib-al-ilm.txt";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
 
-    renderStudentBadge();
-    renderMishkatTree();
-    renderTracks();
-    renderStaticSections();
-    renderNotes();
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return String(str).replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      applyVisualSettings();
+      renderHome();
+      renderAqeedah();
+      renderHifz();
+      renderTajweed();
+      renderQuizLobby();
+    }
+
+    renderAll();
   </script>
 </body>
 </html>
